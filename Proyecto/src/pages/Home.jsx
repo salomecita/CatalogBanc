@@ -3,6 +3,7 @@ import { Search, SlidersHorizontal, ArrowUpRight } from 'lucide-react'
 import useFetch from '../hooks/useFetch.js'
 import { fetchBanks } from '../services/api.js'
 import Button from '../components/Button.jsx'
+import BankModal from '../components/BankModal.jsx'
 
 function Home() {
   // useFetch obtiene la lista y también informa si está cargando o falló.
@@ -11,6 +12,9 @@ function Home() {
   // query guarda lo escrito en el buscador; filter recuerda el filtro activo.
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('Todos')
+
+  // selectedBank guarda el banco elegido; al tener valor se abre el modal.
+  const [selectedBank, setSelectedBank] = useState(null)
 
   // Este bloque combina búsqueda y categoría para crear la lista visible.
   const filteredBanks = useMemo(() => {
@@ -108,14 +112,14 @@ function Home() {
                   <h3>{bank.name}</h3>
                   <p>{bank.description}</p>
                 </div>
-                <a
+                <button
                   className="card-link"
-                  href={`https://www.google.com/search?q=${encodeURIComponent(bank.name)}+Colombia`}
-                  target="_blank"
-                  rel="noreferrer"
+                  type="button"
+                  onClick={() => setSelectedBank(bank)}
+                  aria-haspopup="dialog"
                 >
                   Consultar entidad <ArrowUpRight size={16} />
-                </a>
+                </button>
               </article>
             ))}
           </div>
@@ -129,6 +133,8 @@ function Home() {
           </div>
         )}
       </section>
+
+      <BankModal bank={selectedBank} onClose={() => setSelectedBank(null)} />
     </main>
   )
 }

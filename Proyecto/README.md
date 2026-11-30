@@ -126,7 +126,8 @@ CatalogBanc/
     ├── index.css
     ├── components/
     │   ├── Header.jsx
-    │   └── Button.jsx
+    │   ├── Button.jsx
+    │   └── BankModal.jsx
     ├── pages/
     │   ├── Home.jsx
     │   └── About.jsx
@@ -336,6 +337,29 @@ href={`https://www.google.com/search?q=${encodeURIComponent(bank.name)}+Colombia
 ```
 
 Esto abre Google con una búsqueda como `Bancolombia Colombia`.
+
+### `src/components/BankModal.jsx`
+
+Es el componente que muestra una ventana emergente con la información detallada del banco seleccionado.
+
+`Home.jsx` guarda el banco seleccionado en `selectedBank`. Cuando ese estado tiene un banco, React dibuja `BankModal`.
+
+El modal puede cerrarse de tres formas:
+
+- Pulsando el botón con la X.
+- Pulsando fuera del cuadro blanco.
+- Presionando la tecla Escape.
+
+También bloquea el desplazamiento del fondo mientras está abierto y devuelve el foco al elemento que inició la ventana.
+
+Dentro se muestran:
+
+- Nombre e iniciales del banco.
+- Característica destacada.
+- Descripción.
+- Tipo bancario.
+- Categoría.
+- Enlace externo de consulta.
 
 ### `src/pages/About.jsx`
 
