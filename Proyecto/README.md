@@ -2,7 +2,7 @@
 
 Este proyecto muestra una página web con nueve bancos destacados de Colombia. Permite buscar bancos, filtrar el catálogo y abrir la información sobre una entidad.
 
-> Esta guía está escrita para una persona que empieza a aprender programación. No necesitas entender todo antes de leer. Puedes avanzar de arriba abajo y probar los cambios pequeños sugeridos.
+Esta documentación explica el proyecto de manera completa y organizada para facilitar su comprensión, revisión y presentación académica.
 
 ## Qué vas a aprender mientras revisas el proyecto
 
